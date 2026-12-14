@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyusha Shrestha portfolio</title>
+<meta name="claude:search" content="A dark, interactive developer portfolio for a computer science student. Visitors can type commands into a working terminal, walk to switch off a ringing alarm app, search a book marketplace and run queries against a small shoe store database. It resembles a hacker terminal crossed with a personal website, with a hidden capture-the-flag puzzle.">
+<meta name="description" content="Oyusha Shrestha, Computer Science student at UT Arlington focused on cybersecurity and data. Projects, experience and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--bg2:#141a23;--panel:#1a222e;--line:#2a3544;--ink:#e8edf3;--mute:#93a1b3;--hot:#ff6b4a;--cool:#6fd6e6;--ok:#8fe3a1;--sans:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--cool);text-underline-offset:3px}a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(32px,5vw,52px)}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{border-color:var(--hot);color:var(--ink)}.btn.p{background:var(--hot);border-color:var(--hot);color:#1a0d08}.btn.p:hover{background:var(--ink);border-color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{font:500 13px var(--mono);padding:4px 11px;border-radius:99px;background:var(--panel);color:var(--mute);border:1px solid var(--line);transition:.2s}
+.tags li.lit{background:var(--hot);color:#1a0d08;border-color:var(--hot)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- Looking at the source? Good instinct. Try typing "ls -a" in the terminal. -->
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);background:rgba(13,17,23,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .mk{font:500 15px var(--mono);color:var(--ok);text-decoration:none}
+nav.top .mk b{color:var(--mute);font-weight:400}
+nav.top div{display:flex;gap:22px;flex-wrap:wrap}
+nav.top div a{color:var(--mute);text-decoration:none;font-size:15px}nav.top div a:hover{color:var(--ink)}
+@media(max-width:700px){nav.top div{display:none}}
+</style>
+<nav class="top" aria-label="Sections">
+  <a class="mk" href="#top">oyusha@uta<b>:~$</b></a>
+  <div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% 10%,#1d2a38 0%,var(--bg) 60%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.25;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(48px,8vw,92px);line-height:.95;letter-spacing:-.04em;margin-bottom:22px}
+.hero h1 span{display:block}
+.hero .lede{font-size:19px;color:var(--mute);max-width:30em;margin:0 0 28px}
+.hero .lede strong{color:var(--ink);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.stat{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.stat div{font-size:14px;color:var(--mute)}.stat b{display:block;font-size:30px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.term{background:#090c11;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(111,214,230,.06);font:14px/1.65 var(--mono)}
+.term .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12.5px}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:8px}
+#out{height:340px;overflow-y:auto;padding:16px 18px 6px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+#out .pr{color:var(--ok)}#out .m{color:var(--mute)}#out .h{color:var(--hot)}#out .c{color:var(--cool)}
+.line{display:flex;gap:8px;padding:0 18px 16px;align-items:center}
+.line label{color:var(--ok);white-space:nowrap}
+#cmd{flex:1;background:transparent;border:0;color:var(--ink);font:16px var(--mono);caret-color:var(--hot);outline:none;padding:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:#0b0f15}
+.chips button{font:500 13px var(--mono);min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--cool)}
+.chips button:hover{border-color:var(--cool)}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}#out{height:280px}}
+</style>
+<header class="hero band" id="top">
+  <div class="in">
+    <div>
+      <h1 id="nm" aria-label="Oyusha Shrestha"><span>Oyusha</span><span>Shrestha</span></h1>
+      <p class="lede">Computer Science student at <strong>UT Arlington</strong> focused on cybersecurity and data. I build mobile apps, databases and tools, and I'm looking for <strong>Summer 2027 internships</strong>.</p>
+      <div class="acts">
+        <a class="btn p" href="#projects">Try my projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/oyusha-shrestha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Yusha-Oyu" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="stat">
+        <div><b>4.0</b>GPA at Dallas College</div>
+        <div><b>190+</b>members in my GWC chapter</div>
+        <div><b>May 2028</b>graduating</div>
+      </div>
+    </div>
+    <div class="term" role="region" aria-label="Interactive terminal">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>bash — arlington, tx</span></div>
+      <div id="out" aria-live="polite"></div>
+      <form class="line" id="tf" autocomplete="off"><label for="cmd">oyusha@uta:~$</label><input id="cmd" spellcheck="false" autocapitalize="off" placeholder="type help"></form>
+      <div class="chips" id="chips" aria-label="Quick commands"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.ph{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,56px)}
+.ph p{color:var(--mute);max-width:34em;margin:0}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.proj:nth-child(even) .demo{order:-1}
+.proj h3{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.proj .ctx{font:500 14px var(--mono);color:var(--hot);margin:0 0 16px}
+.proj p{margin:0 0 14px;max-width:34em}
+.proj ul.b{margin:0 0 20px;padding-left:20px;max-width:34em;color:#c9d2dd}
+.proj ul.b li{margin-bottom:6px}.proj ul.b li::marker{color:var(--hot)}
+.proj .tags{margin-bottom:16px}
+.demo{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);position:relative}
+.demo .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.demo .dh b{font-size:15px}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .demo{order:0}}
+</style>
+<section class="band" id="projects">
+  <div class="in">
+    <div class="ph"><h2>Projects</h2><p>Each one has a small working demo beside it, rebuilt for the browser. Go ahead and play with them.</p></div>
+    <div id="plist">
+
+<style>
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.phone{width:190px;height:360px;border-radius:32px;background:#05070a;border:3px solid #2e3a4a;padding:14px;position:relative;box-shadow:inset 0 0 0 2px #000,0 24px 40px -20px #000}
+.phone::before{content:"";position:absolute;top:10px;left:50%;width:56px;height:16px;margin-left:-28px;border-radius:10px;background:#000}
+.scr{height:100%;border-radius:22px;background:linear-gradient(180deg,#1b2433,#0f141c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:6px;transition:background .3s}
+.scr .tm{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.scr .lb{font-size:13px;color:var(--mute)}
+.ring{width:96px;height:96px;margin-top:6px}
+.ring circle{fill:none;stroke-width:8}.ring .bg{stroke:#2a3544}.ring .fg{stroke:var(--hot);stroke-linecap:round;transition:stroke-dashoffset .2s;transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{fill:var(--ink);font:800 22px var(--sans);text-anchor:middle;dominant-baseline:central}
+.phone.on{animation:shake .35s infinite}.phone.on .scr{background:linear-gradient(180deg,#3a1710,#160b08)}
+.phone.done .scr{background:linear-gradient(180deg,#123222,#0b1a13)}.phone.done .fg{stroke:var(--ok)}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+.feet{display:flex;gap:10px;margin:12px 0}
+.feet button{flex:1;min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:15px}
+.feet button:disabled{opacity:.4;cursor:not-allowed}
+.feet button.nx{border-color:var(--hot);box-shadow:0 0 0 3px rgba(255,107,74,.18)}
+.wk .msg{font-size:15px;color:var(--mute);min-height:3em;margin:0}
+.wk .row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:520px){.wk{grid-template-columns:minmax(0,1fr);justify-items:center}.wk>div:last-child{width:100%}}
+</style>
+      <article class="proj" id="wakie-walkie" data-k="Flutter Dart Kotlin Android">
+        <div>
+          <h3>Wakie Walkie</h3>
+          <p class="ctx">Solo project, 2026</p>
+          <p>An alarm app that won't turn off until you get up and walk. I built it to beat my own snooze button.</p>
+          <ul class="b">
+            <li>Tracks steps live through the phone's pedometer sensor. The alarm keeps looping until the step goal is reached.</li>
+            <li>Users set their own step goal and manage multiple alarms with a time picker and on/off toggles.</li>
+            <li>Handles Android activity permissions, sensor errors and lock-screen display.</li>
+            <li>Built test harnesses to verify step events, since the emulator and real phones report steps differently.</li>
+          </ul>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Android</li></ul>
+          <a href="https://github.com/Yusha-Oyu/Wakie-Walkie" target="_blank" rel="noopener">View code on GitHub</a>
+        </div>
+        <div class="demo">
+          <div class="dh"><b>Try it: the alarm only stops when you walk</b></div>
+          <div class="wk">
+            <div class="phone" id="ph"><div class="scr">
+              <div class="tm">6:30</div><div class="lb" id="phl">Alarm set</div>
+              <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="40"/><circle class="fg" id="rg" cx="50" cy="50" r="40" stroke-dasharray="251.3" stroke-dashoffset="251.3"/><text x="50" y="50" id="stx">0</text></svg>
+              <div class="lb">of <span id="goal">20</span> steps</div>
+            </div></div>
+            <div>
+              <p class="msg" id="wmsg">Press Sound the alarm, then take steps by alternating left and right. Arrow keys work too.</p>
+              <div class="feet"><button id="lf" disabled>Left foot</button><button id="rf" disabled>Right foot</button></div>
+              <div class="row"><button class="btn p" id="wgo">Sound the alarm</button><button class="btn" id="wsnd" aria-pressed="true">Sound on</button></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+<style>
+.rr input{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#0d1219;color:var(--ink);font:16px var(--sans);padding:0 14px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cats button{min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px}
+.cats button[aria-pressed=true]{background:var(--cool);color:#06222a;border-color:var(--cool)}
+.bks{display:grid;gap:10px;max-height:300px;overflow-y:auto;padding-right:4px}
+.bk{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.bk .cv{width:42px;height:58px;border-radius:4px 6px 6px 4px;box-shadow:inset 4px 0 0 rgba(0,0,0,.25)}
+.bk b{display:block;font-size:15px;line-height:1.25}.bk small{color:var(--mute);font-size:13px}
+.bk .pr{font-weight:800;text-align:right}
+.bk button{display:block;margin-top:4px;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--cool);font-size:13px}
+.chat{margin-top:12px;display:grid;gap:6px;font-size:14px}
+.chat p{margin:0;padding:8px 12px;border-radius:14px;max-width:80%}
+.chat .me{justify-self:end;background:var(--cool);color:#06222a}.chat .th{background:var(--panel)}
+.rr .empty{color:var(--mute);font-size:15px;padding:12px}
+</style>
+      <article class="proj" id="reread" data-k="Kotlin Android SQLite UML">
+        <div>
+          <h3>ReRead</h3>
+          <p class="ctx">Team project, Intro to Software Engineering, UT Arlington, 2026</p>
+          <p>An Android marketplace for buying and selling new and used books, in the spirit of OfferUp.</p>
+          <ul class="b">
+            <li>Registration and login with separate buyer, seller and admin roles.</li>
+            <li>Book listings with search by title, author or ISBN, plus category filters.</li>
+            <li>In-app messaging between buyers and sellers about a listing.</li>
+            <li>Built through a full process: requirements analysis, UML design and incremental releases.</li>
+          </ul>
+          <ul class="tags"><li>Kotlin</li><li>Android</li><li>SQLite</li><li>UML</li></ul>
+        </div>
+        <div class="demo rr">
+          <div class="dh"><b>Try it: search listings and message a seller</b><span class="note">Sample listings</span></div>
+          <label class="note" for="rq">Search by title, author or ISBN</label>
+          <input id="rq" placeholder="e.g. Knuth or 978">
+          <div class="cats" id="rc"></div>
+          <div class="bks" id="rb"></div>
+          <div class="chat" id="rchat" aria-live="polite"></div>
+        </div>
+      </article>
+
+<style>
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.qs button{min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px}
+.qs button[aria-pressed=true]{border-color:var(--hot);color:var(--hot)}
+.sql{background:#090c11;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:13.5px/1.6 var(--mono);color:var(--cool);white-space:pre-wrap;margin:0 0 12px;min-height:5em}
+.sql .kw{color:var(--hot)}
+.res{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.res table{width:100%;border-collapse:collapse;font-size:14px}
+.res th,.res td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.res th{font:600 13px var(--mono);color:var(--mute);background:var(--panel)}
+.res tr:last-child td{border-bottom:0}
+.res td.n{text-align:right;font-variant-numeric:tabular-nums}
+.rc{font:13px var(--mono);color:var(--mute);margin-top:8px}
+</style>
+      <article class="proj" id="shoe-store-db" data-k="MySQL SQL PHP HTML/CSS">
+        <div>
+          <h3>Shoe Store Database</h3>
+          <p class="ctx">Two-person project, Database Systems, UT Arlington, Fall 2026</p>
+          <p>A database and web app for a retail shoe store, from ER diagram to working interface.</p>
+          <ul class="b">
+            <li>Designed an ER model for employees, departments, customers, inventory, sales and wishlists, including a weak entity and a ternary sales relationship.</li>
+            <li>Implemented the schema in MySQL with primary and foreign key constraints.</li>
+            <li>Built a PHP web interface to query, insert, update and delete records.</li>
+          </ul>
+          <ul class="tags"><li>MySQL</li><li>SQL</li><li>PHP</li><li>HTML/CSS</li></ul>
+        </div>
+        <div class="demo">
+          <div class="dh"><b>Try it: run a query</b><span class="note">Sample rows, not real store data</span></div>
+          <div class="qs" id="qs"></div>
+          <pre class="sql" id="sql"></pre>
+          <div class="res" id="res"></div>
+          <div class="rc" id="rcnt"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+#experience{background:var(--bg2);border-block:1px solid var(--line)}
+.xp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.big{font-size:clamp(72px,12vw,150px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--hot)}
+.big+p{color:var(--mute);margin:8px 0 0}
+.xp h3{font-size:26px;margin-bottom:6px}
+.xp .w{font:500 14px var(--mono);color:var(--cool);margin:0 0 4px}
+.xp .s{color:var(--mute);margin:0 0 16px}
+.xp ul{padding-left:20px;margin:0}.xp li{margin-bottom:8px}.xp li::marker{color:var(--hot)}
+@media(max-width:860px){.xp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience">
+  <div class="in">
+    <h2 style="margin-bottom:40px">Experience</h2>
+    <div class="xp">
+      <div><div class="big">190+</div><p>members in the Girls Who Code chapter I help run</p></div>
+      <div>
+        <h3>Secretary, Girls Who Code @ UTA</h3>
+        <p class="w">Jan 2026 – present</p>
+        <p class="s">Officer board, selected through an interview</p>
+        <ul>
+          <li>Plan chapter events for a community of 190+ members, including speaker panels, workshops and Code &amp; Chill coding nights.</li>
+          <li>Handle scheduling, room reservations, catering and event registration through Mavlink.</li>
+          <li>Record meeting notes and manage member communication on Discord, with event graphics made in Canva.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;margin:40px 0 48px}
+.tl .yrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));font:13px var(--mono);color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:14px}
+.tl .r{position:relative;height:auto;margin-bottom:12px}
+.tl .r div{margin-left:var(--l);width:var(--w);padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c)}
+.tl b{display:block;font-size:17px;line-height:1.3}.tl small{color:var(--mute);font-size:14px}
+.tl .now{position:absolute;top:0;bottom:0;left:var(--x);border-left:2px dashed var(--hot)}
+.tl .now span{position:absolute;top:-24px;left:6px;font:600 13px var(--mono);color:var(--hot);white-space:nowrap}
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.ed h3{font-size:20px;margin-bottom:6px}.ed p{margin:0;color:#c9d2dd}
+.ed ul{margin:0;padding-left:20px}.ed li::marker{color:var(--hot)}
+@media(max-width:700px){.ed{grid-template-columns:minmax(0,1fr)}.tl .r div{margin-left:0;width:100%}.tl .yrs,.tl .now{display:none}}
+</style>
+<section class="band" id="education">
+  <div class="in">
+    <h2>Education</h2>
+    <div class="tl" aria-label="Education timeline">
+      <div class="yrs"><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span><span>2028</span></div>
+      <div class="r"><div style="--l:9.7%;--w:29.2%;--c:var(--cool)"><b>Dallas College</b><small>A.S. in Computer Science, 4.0 GPA · Aug 2023 – May 2025</small></div></div>
+      <div class="r"><div style="--l:43%;--w:45.8%;--c:var(--hot)"><b>UT Arlington</b><small>B.S. in Computer Science · Aug 2025 – May 2028</small></div></div>
+      <div class="now" id="now"><span>today</span></div>
+    </div>
+    <div class="ed">
+      <div><h3>Coursework at UTA</h3><p>Operating Systems, Database Systems, Data Structures, Algorithms, Object-Oriented Programming, Software Engineering, Probability &amp; Statistics</p></div>
+      <div><h3>Honors at Dallas College</h3><p>Phi Theta Kappa Honor Society and Mu Alpha Theta Mathematics Honor Society</p></div>
+      <div><h3>Certifications</h3><ul>
+        <li>Google Cybersecurity Professional Certificate (in progress)</li>
+        <li>Python Data Structures, University of Michigan (Nov 2024)</li>
+        <li>Using Python to Access Web Data, University of Michigan (Nov 2024)</li>
+      </ul></div>
+      <div><h3>Spoken languages</h3><p>English and Nepali</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#skills{background:var(--bg2);border-top:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
+.sk h3{font-size:16px;color:var(--mute);font-weight:600;margin-bottom:12px;letter-spacing:0}
+.sk button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px var(--mono)}
+.sk button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1a0d08}
+.sk button.u{border-style:dashed}
+#skmsg{margin-top:18px;color:var(--mute);min-height:1.6em}
+@media(max-width:760px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+  <div class="in">
+    <div class="ph" style="margin-bottom:0"><h2>Skills</h2><p>Tap a skill to see which projects use it.</p></div>
+    <div class="sk" id="sk"></div>
+    <p id="skmsg" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.ct{text-align:center;background:radial-gradient(800px 400px at 50% 100%,#2a1712 0%,var(--bg) 70%)}
+.ct h2{font-size:clamp(40px,7vw,80px);letter-spacing:-.04em;margin-bottom:18px}
+.ct p{color:var(--mute);font-size:19px;max-width:32em;margin:0 auto 28px}
+.ct .acts{justify-content:center}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer code{font-family:var(--mono);color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ok);color:#0a1f10;padding:12px 20px;border-radius:12px;font:600 15px var(--mono);transition:transform .3s;z-index:50;max-width:calc(100vw - 32px)}
+.toast.s{transform:translate(-50%,0)}
+</style>
+<section class="band ct" id="contact">
+  <div class="in">
+    <h2>Let's build something.</h2>
+    <p>I'm looking for Summer 2027 internships in cybersecurity, software or data. The best way to reach me is on LinkedIn.</p>
+    <div class="acts">
+      <a class="btn p" href="https://www.linkedin.com/in/oyusha-shrestha/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      <a class="btn" href="https://github.com/Yusha-Oyu" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer><span>Oyusha Shrestha, Arlington, Texas</span><span>There's a flag hidden on this page. Try <code>ls -a</code> in the terminal.</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('s'),3200)};
+
+/* name decrypt */
+if(!RM){const G='!<>-_\\/[]{}=+*^?#01';document.querySelectorAll('#nm span').forEach((sp,k)=>{const f=sp.textContent;let n=0;const iv=setInterval(()=>{n++;sp.textContent=[...f].map((c,i)=>i<n/2-k*2?c:G[Math.random()*G.length|0]).join('');if(n/2-k*2>=f.length){sp.textContent=f;clearInterval(iv)}},35)})}
+
+/* terminal */
+const out=$('#out'),cmd=$('#cmd');
+const P='<span class="pr">oyusha@uta:~$</span> ';
+const L=(h)=>{out.insertAdjacentHTML('beforeend',h+'\n');out.scrollTop=out.scrollHeight};
+const LI='https://www.linkedin.com/in/oyusha-shrestha/',GH='https://github.com/Yusha-Oyu';
+const SECRET='RkxBR3tzZWVfeW91X3N1bW1lcl8yMDI3fQ==';
+const PR={'wakie-walkie':'Alarm app you have to walk to dismiss. Flutter, Dart, Kotlin.','reread':'Android book marketplace with search and messaging. Kotlin, SQLite.','shoe-store-db':'MySQL database + PHP web app for a shoe store.'};
+const go=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:RM?'auto':'smooth'})};
+const C={
+ help:()=>`<span class="c">about</span>      who I am
+<span class="c">projects</span>   list my projects
+<span class="c">open</span> &lt;p&gt;   jump to a project (try: open wakie-walkie)
+<span class="c">skills</span>     languages and tools
+<span class="c">edu</span>        education and certifications
+<span class="c">exp</span>        experience
+<span class="c">contact</span>    how to reach me
+<span class="c">clear</span>      clear the screen
+<span class="m">…and a few hidden ones. Tab completes, ↑ recalls.</span>`,
+ whoami:()=>'Oyusha Shrestha, CS student at UT Arlington (May 2028)',
+ about:()=>`CS student at UT Arlington, focused on <span class="h">cybersecurity and data</span>.
+I build mobile apps, databases and tools.
+<span class="m">seeking:</span> Summer 2027 internships`,
+ ls:a=>a.includes('-a')?'.  ..  <span class="h">.secret</span>  projects/  experience.txt  education.txt  skills.txt  contact.txt':'projects/  experience.txt  education.txt  skills.txt  contact.txt',
+ projects:()=>Object.entries(PR).map(([k,v])=>`<span class="c">${k}/</span>\n  <span class="m">${v}</span>`).join('\n')+'\n<span class="m">type open &lt;name&gt; to jump there</span>',
+ open:a=>{const k=Object.keys(PR).find(p=>a[0]&&p.startsWith(a[0].replace(/\/$/,'')));if(!k)return 'usage: open wakie-walkie | reread | shoe-store-db';go(k);return 'opening '+k+' …'},
+ skills:()=>`<span class="m">languages</span>  Python, Java, C, Kotlin, Dart, SQL, PHP, HTML/CSS
+<span class="m">tools</span>      Flutter, Android, MySQL, SQLite, Git, GitHub
+<span class="m">areas</span>      mobile dev, database design, cybersecurity fundamentals`,
+ edu:()=>`UT Arlington        B.S. Computer Science    Aug 2025 – May 2028
+Dallas College      A.S. Computer Science    Aug 2023 – May 2025  <span class="h">4.0 GPA</span>
+<span class="m">cert</span> Google Cybersecurity Professional Certificate (in progress)`,
+ exp:()=>`Secretary, Girls Who Code @ UTA   Jan 2026 – present
+  events, scheduling and comms for <span class="h">190+</span> members`,
+ contact:()=>`linkedin  <a href="${LI}" target="_blank" rel="noopener">${LI}</a>
+github    <a href="${GH}" target="_blank" rel="noopener">${GH}</a>`,
+ linkedin:()=>C.contact(),github:()=>C.contact(),
+ cat:a=>{const f=(a[0]||'').replace(/\.txt$/,'');if(f==='.secret')return SECRET+'\n<span class="m">hmm, looks encoded. try: decode &lt;text&gt;</span>';const m={experience:'exp',education:'edu',skills:'skills',contact:'contact'}[f];return m?C[m]():'cat: '+esc(a[0]||'')+': No such file'},
+ decode:a=>{try{const d=atob(a[0]||'');if(d.startsWith('FLAG{')){toast('Flag captured: '+d);return '<span class="h">'+esc(d)+'</span>\nNice work. You clearly know your way around. Let\'s talk: <a href="'+LI+'" target="_blank" rel="noopener">LinkedIn</a>'}return esc(d)}catch(e){return 'decode: not valid base64'}},
+ sudo:a=>/hire/.test(a.join(' '))?`[sudo] password for recruiter: ********
+<span class="h">access granted.</span> Best next step: <a href="${LI}" target="_blank" rel="noopener">message me on LinkedIn</a>`:'oyusha is not in the sudoers file. This incident will be reported. <span class="m">(try: sudo hire oyusha)</span>',
+ nmap:()=>`Starting Nmap scan on oyusha …
+PORT       STATE  SERVICE
+22/tcp     open   curiosity
+443/tcp    open   cybersecurity
+2027/tcp   <span class="h">open</span>   summer-internship
+Nmap done: 1 candidate up`,
+ date:()=>new Date().toString(),
+ echo:a=>esc(a.join(' ')),
+ history:()=>hist.map((h,i)=>`  ${i+1}  ${esc(h)}`).join('\n'),
+ clear:()=>{out.innerHTML='';return null},
+ rm:()=>'nice try.',
+ exit:()=>'there is no escape. but there is a <a href="#contact">contact section</a>.'
+};
+const hist=[];let hi=0;
+const run=raw=>{const s=raw.trim();L(P+esc(s));if(!s)return;hist.push(s);hi=hist.length;const [c,...a]=s.split(/\s+/);const f=C[c.toLowerCase()];if(!f){L(`command not found: ${esc(c)}. Type <span class="c">help</span>.`);return}const r=f(a);if(r!==null)L(r)};
+$('#tf').addEventListener('submit',e=>{e.preventDefault();run(cmd.value);cmd.value=''});
+cmd.addEventListener('keydown',e=>{
+ if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);cmd.value=hist[hi]}
+ else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);cmd.value=hist[hi]||''}
+ else if(e.key==='Tab'){e.preventDefault();const p=cmd.value.split(' ');const pool=p.length>1&&p[0]==='open'?Object.keys(PR):Object.keys(C);const m=pool.filter(k=>k.startsWith(p[p.length-1]));if(m.length===1){p[p.length-1]=m[0];cmd.value=p.join(' ')+(p.length===1?' ':'')}else if(m.length)L(P+esc(cmd.value)+'\n'+m.join('  '))}
+});
+out.addEventListener('click',()=>{if(!getSelection().toString())cmd.focus({preventScroll:true})});
+$('#chips').innerHTML=['help','about','projects','skills','nmap oyusha','sudo hire oyusha'].map(c=>`<button type="button">${c}</button>`).join('');
+$('#chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')run(e.target.textContent)});
+const boot=['<span class="m">Last login: '+new Date().toDateString()+' on ttys001</span>',P+'whoami',C.whoami(),P+'cat focus.txt','cybersecurity, data, mobile development',P+'./status --internship','<span class="m">seeking:</span> <span class="h">Summer 2027</span>','<span class="m">Type help, or tap a command below.</span>'];
+if(RM)boot.forEach(L);else boot.forEach((b,i)=>setTimeout(()=>L(b),250+i*170));
+
+/* wakie walkie */
+const GOAL=20;let steps=0,last=null,on=false,snd=true,ac=null,beep=null;
+const ph=$('#ph'),lf=$('#lf'),rf=$('#rf'),wmsg=$('#wmsg');
+const draw=()=>{$('#stx').textContent=steps;$('#rg').style.strokeDashoffset=251.3*(1-steps/GOAL);lf.classList.toggle('nx',on&&last!=='L');rf.classList.toggle('nx',on&&last!=='R')};
+const tone=()=>{if(!snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.type='square';g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.18);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)};
+const stopA=()=>{on=false;clearInterval(beep);ph.classList.remove('on');lf.disabled=rf.disabled=true};
+$('#wgo').addEventListener('click',()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){ac=null}
+ steps=0;last=null;on=true;ph.classList.remove('done');ph.classList.add('on');$('#phl').textContent='Wake up! Walk to stop';lf.disabled=rf.disabled=false;wmsg.textContent='Ringing. Alternate left and right to walk. Snoozing is not an option.';$('#wgo').textContent='Restart';clearInterval(beep);beep=setInterval(tone,450);tone();draw()});
+$('#wsnd').addEventListener('click',e=>{snd=!snd;e.currentTarget.textContent=snd?'Sound on':'Sound off';e.currentTarget.setAttribute('aria-pressed',snd)});
+const step=f=>{if(!on)return;if(f===last){wmsg.textContent='Same foot twice? That is a hop, not a step. Alternate.';return}last=f;steps++;draw();
+ if(steps>=GOAL){stopA();ph.classList.add('done');$('#phl').textContent='Good morning';wmsg.textContent='20 steps. Alarm off. You are officially out of bed.';draw()}else wmsg.textContent=`${GOAL-steps} steps to go.`};
+lf.addEventListener('click',()=>step('L'));rf.addEventListener('click',()=>step('R'));
+addEventListener('keydown',e=>{if(!on||e.target===cmd||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'){e.preventDefault();step('L')}if(e.key==='ArrowRight'){e.preventDefault();step('R')}});
+draw();
+
+/* reread */
+const BK=[
+ {t:'Introduction to Algorithms',a:'Cormen et al.',i:'9780262046305',c:'CS',p:48,s:'Like new',col:'#c0392b'},
+ {t:'Operating System Concepts',a:'Silberschatz',i:'9781119800361',c:'CS',p:35,s:'Good',col:'#2e86de'},
+ {t:'Database System Concepts',a:'Silberschatz',i:'9780078022159',c:'CS',p:30,s:'Highlighted',col:'#16a085'},
+ {t:'The Art of Computer Programming',a:'Knuth',i:'9780201896831',c:'CS',p:60,s:'Good',col:'#8e44ad'},
+ {t:'Probability and Statistics',a:'DeGroot',i:'9780321500465',c:'Math',p:25,s:'Fair',col:'#d35400'},
+ {t:'Calculus: Early Transcendentals',a:'Stewart',i:'9781285741550',c:'Math',p:40,s:'Like new',col:'#27ae60'},
+ {t:'Klara and the Sun',a:'Kazuo Ishiguro',i:'9780593318171',c:'Fiction',p:9,s:'Good',col:'#e1b12c'},
+ {t:'Project Hail Mary',a:'Andy Weir',i:'9780593135204',c:'Fiction',p:12,s:'Like new',col:'#273c75'}];
+let cat='All';
+const rb=$('#rb'),rq=$('#rq');
+const rr=()=>{const q=rq.value.trim().toLowerCase();const l=BK.filter(b=>(cat==='All'||b.c===cat)&&(!q||(b.t+' '+b.a+' '+b.i).toLowerCase().includes(q)));
+ rb.innerHTML=l.length?l.map(b=>`<div class="bk"><div class="cv" style="background:${b.col}"></div><div><b>${esc(b.t)}</b><small>${esc(b.a)} · ${b.s} · ISBN ${b.i}</small></div><div class="pr">$${b.p}<button type="button" data-t="${esc(b.t)}">Message</button></div></div>`).join(''):'<p class="empty">No listings match. Try another title, author or ISBN.</p>'};
+$('#rc').innerHTML=['All','CS','Math','Fiction'].map(c=>`<button type="button" aria-pressed="${c==='All'}">${c}</button>`).join('');
+$('#rc').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;cat=e.target.textContent;[...$('#rc').children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));rr()});
+rq.addEventListener('input',rr);
+rb.addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;const ch=$('#rchat');ch.innerHTML=`<p class="me">Hi! Is "${esc(t)}" still available?</p>`;setTimeout(()=>ch.insertAdjacentHTML('beforeend','<p class="th">Yes! Want to meet at the UTA library tomorrow?</p>'),RM?0:700)});
+rr();
+
+/* shoe store db */
+const SH=[{id:1,m:'Air Zoom Pegasus',b:'Nike',sz:8,pr:130,st:3},{id:2,m:'Gel-Kayano',b:'ASICS',sz:9,pr:160,st:12},{id:3,m:'Chuck 70',b:'Converse',sz:7,pr:85,st:2},{id:4,m:'990v6',b:'New Balance',sz:10,pr:200,st:6},{id:5,m:'Samba OG',b:'Adidas',sz:8,pr:100,st:4},{id:6,m:'Clifton 9',b:'Hoka',sz:9,pr:145,st:9}];
+const EM=[{id:1,n:'Priya',d:'Athletic'},{id:2,n:'Marcus',d:'Casual'},{id:3,n:'Elena',d:'Athletic'}];
+const SA=[{e:1,s:1,c:'J. Lee',q:2},{e:1,s:2,c:'R. Patel',q:1},{e:2,s:3,c:'A. Gomez',q:3},{e:3,s:6,c:'T. Nguyen',q:2},{e:2,s:5,c:'J. Lee',q:1},{e:3,s:4,c:'M. Chen',q:1}];
+const WL=[{c:'J. Lee',s:4},{c:'A. Gomez',s:6},{c:'J. Lee',s:2}];
+const byId=(a,id)=>a.find(x=>x.id===id);
+const Q=[
+ {n:'Low stock',q:`SELECT model, brand, size, stock\nFROM Shoe\nWHERE stock < 5\nORDER BY stock;`,h:['model','brand','size','stock'],r:()=>SH.filter(s=>s.st<5).sort((a,b)=>a.st-b.st).map(s=>[s.m,s.b,s.sz,s.st])},
+ {n:'Sales by employee',q:`SELECT e.name, d.dept_name,\n       SUM(s.qty * sh.price) AS revenue\nFROM Sale s\nJOIN Employee e ON s.emp_id = e.emp_id\nJOIN Department d ON e.dept_id = d.dept_id\nJOIN Shoe sh ON s.shoe_id = sh.shoe_id\nGROUP BY e.emp_id\nORDER BY revenue DESC;`,h:['name','dept_name','revenue'],r:()=>EM.map(e=>[e.n,e.d,'$'+SA.filter(s=>s.e===e.id).reduce((t,s)=>t+s.q*byId(SH,s.s).pr,0)]).sort((a,b)=>+b[2].slice(1)-+a[2].slice(1))},
+ {n:'Wishlists',q:`SELECT c.name, sh.model, sh.price\nFROM Wishlist w\nJOIN Customer c ON w.cust_id = c.cust_id\nJOIN Shoe sh ON w.shoe_id = sh.shoe_id;`,h:['name','model','price'],r:()=>WL.map(w=>{const s=byId(SH,w.s);return [w.c,s.m,'$'+s.pr]})},
+ {n:'Top brands',q:`SELECT sh.brand, SUM(s.qty) AS pairs_sold\nFROM Sale s\nJOIN Shoe sh ON s.shoe_id = sh.shoe_id\nGROUP BY sh.brand\nORDER BY pairs_sold DESC;`,h:['brand','pairs_sold'],r:()=>{const m={};SA.forEach(s=>{const b=byId(SH,s.s).b;m[b]=(m[b]||0)+s.q});return Object.entries(m).sort((a,b)=>b[1]-a[1])}}];
+const KW=/\b(SELECT|FROM|WHERE|JOIN|ON|GROUP BY|ORDER BY|SUM|AS|DESC)\b/g;
+const runQ=i=>{const q=Q[i];[...$('#qs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#sql').innerHTML=esc(q.q).replace(KW,'<span class="kw">$1</span>');const rows=q.r();
+ $('#res').innerHTML=`<table><thead><tr>${q.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td class="${typeof v==='number'||/^\$/.test(v)?'n':''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('#rcnt').textContent=`${rows.length} row${rows.length===1?'':'s'} in set (0.00${2+i} sec)`};
+$('#qs').innerHTML=Q.map(q=>`<button type="button">${q.n}</button>`).join('');
+$('#qs').addEventListener('click',e=>{const i=[...$('#qs').children].indexOf(e.target);if(i>=0)runQ(i)});
+runQ(0);
+
+/* skills */
+const SK={'Languages':['Python','Java','C','Kotlin','Dart','SQL','PHP','HTML/CSS'],'Tools and platforms':['Flutter','Android','MySQL','SQLite','UML','Git','GitHub'],'Areas':['Mobile development','Database design','Cybersecurity fundamentals']};
+const used=new Set([...document.querySelectorAll('.proj')].flatMap(p=>p.dataset.k.split(' ')));
+const ar={'Mobile development':['Flutter','Android'],'Database design':['MySQL','SQL']};
+$('#sk').innerHTML=Object.entries(SK).map(([h,l])=>`<div><h3>${h}</h3>${l.map(s=>`<button type="button" aria-pressed="false" class="${used.has(s)||ar[s]?'':'u'}">${s}</button>`).join('')}</div>`).join('');
+$('#sk').addEventListener('click',e=>{const b=e.target;if(b.tagName!=='BUTTON')return;const was=b.getAttribute('aria-pressed')==='true';document.querySelectorAll('#sk button').forEach(x=>x.setAttribute('aria-pressed','false'));document.querySelectorAll('.tags li').forEach(t=>t.classList.remove('lit'));
+ if(was){$('#skmsg').textContent='';return}b.setAttribute('aria-pressed','true');const s=b.textContent,keys=ar[s]||[s];
+ const hits=[...document.querySelectorAll('.proj')].filter(p=>keys.some(k=>p.dataset.k.split(' ').includes(k)));
+ hits.forEach(p=>p.querySelectorAll('.tags li').forEach(t=>{if(keys.includes(t.textContent))t.classList.add('lit')}));
+ $('#skmsg').innerHTML=hits.length?`<b style="color:var(--ink)">${esc(s)}</b> shows up in ${hits.map(p=>`<a href="#${p.id}">${esc(p.querySelector('h3').textContent)}</a>`).join(', ')}.`:s==='Cybersecurity fundamentals'?'Working on it now through the Google Cybersecurity Professional Certificate. Also: there is a flag hidden in the terminal.':`${esc(s)} comes from coursework and certificates rather than these three projects.`});
+
+/* today marker on timeline: 2023-01 to 2029-01 */
+{const d=new Date(),x=((d.getFullYear()-2023)*12+d.getMonth())/72*100;$('#now').style.setProperty('--x',Math.min(100,Math.max(0,x))+'%')}
+
+/* konami */
+const K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
+addEventListener('keydown',e=>{kp=e.key===K[kp]?kp+1:(e.key===K[0]?1:0);if(kp===K.length){kp=0;toast('Konami code accepted. Now try the real puzzle: ls -a');}});
+}
+</script>
+</body>
+</html>
